@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pixel Party — Play Now</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="sky-deco cloud cloud-a"></div><div class="sky-deco cloud cloud-b"></div>
+  <header>
+    <a class="logo" href="#top" aria-label="Pixel Party home"><span>PIXEL</span> PARTY <b>★</b></a>
+    <nav><a href="#games">Games</a><a href="#how">How to play</a><span class="wallet">🪙 <b id="coinWallet">0</b></span><button class="sound" id="soundBtn" aria-label="Toggle sound">♫</button></nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">★ TODAY'S TOP PICK ★</p>
+        <h1>CHOP<br><em>CHOP!</em></h1>
+        <p class="lead">The tree is getting taller. Your reflexes better get faster! Dodge branches and become the ultimate lumber legend.</p>
+        <button class="play-button" data-game="chop">PLAY NOW <span>→</span></button>
+        <div class="key-hint"><kbd>A</kbd> chop left <i>or</i> <kbd>D</kbd> chop right</div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="sun"></div><div class="tree-crown crown-one"></div><div class="tree-crown crown-two"></div>
+        <div class="tree-trunk"><span class="branch b1"></span><span class="branch b2"></span><span class="branch b3"></span></div>
+        <div class="stump"></div><div class="hero-player">🪓</div>
+      </div>
+    </section>
+
+    <section class="games" id="games">
+      <div class="section-title"><p class="eyebrow">PICK YOUR QUEST</p><h2>THE GAME ROOM</h2></div>
+      <div class="game-grid">
+        <article class="game-card featured"><div class="card-scene lumber"><span>🪓</span><div class="mini-tree"></div></div><div class="card-info"><p>REFLEX</p><h3>Chop Chop!</h3><button data-game="chop">PLAY <b>→</b></button></div></article>
+        <article class="game-card"><div class="card-scene flight"><div class="pipe left-pipe"></div><div class="pipe right-pipe"></div><span>🐤</span></div><div class="card-info"><p>FLYING</p><h3>Flappy Wings</h3><button data-game="flappy">PLAY <b>→</b></button></div></article>
+        <article class="game-card"><div class="card-scene stack"><div class="crane-line"></div><div class="hook"></div><i></i><i></i><i></i></div><div class="card-info"><p>BALANCE</p><h3>Sky Stack</h3><button data-game="stack">PLAY <b>→</b></button></div></article>
+      </div>
+    </section>
+
+    <section class="how" id="how"><div><p class="eyebrow">NO SIGN-UP. JUST PLAY.</p><h2>RECESS STARTS NOW.</h2></div><p>Choose a game, beat your best score, and challenge your friends. Pixel Party is made for quick, awesome breaks.</p></section>
+  </main>
+  <footer>© 2026 PIXEL PARTY <span>MADE FOR MAXIMUM FUN</span></footer>
+
+  <div class="game-modal" id="gameModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-top"><div><p id="gameType">REFLEX GAME</p><h2 id="gameTitle">CHOP CHOP!</h2></div><button id="closeGame" aria-label="Close game">×</button></div>
+      <div class="power-shop" id="powerShop">
+        <p>SPEND COINS ON A SKY STACK POWER-UP</p>
+        <div class="power-options">
+          <button data-power="perfect"><b>PERFECT ×5</b><span>First 5 blocks land perfectly. +5 points each.</span><em>🪙 200</em></button>
+          <button data-power="double"><b>DOUBLE DROP</b><span>Each drop places 2 blocks. No perfect bonus.</span><em>🪙 100</em></button>
+          <button data-power="still"><b>STILL CRANE</b><span>Crane stays centered. No perfect bonus.</span><em>🪙 300</em></button>
+        </div>
+        <button class="no-thanks" id="noThanks">NO THANKS — PLAY</button>
+      </div>
+      <canvas id="gameCanvas" width="800" height="500"></canvas>
+      <div class="game-bottom"><p id="instructions"></p><button class="restart" id="restartBtn">RESTART ↻</button></div>
+      <div class="power-bar" id="powerBar"></div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
