@@ -48,18 +48,24 @@
   <div class="game-modal" id="gameModal" aria-hidden="true">
     <div class="modal-card">
       <div class="modal-top"><div><p id="gameType">REFLEX GAME</p><h2 id="gameTitle">CHOP CHOP!</h2></div><button id="closeGame" aria-label="Close game">×</button></div>
-      <div class="power-shop" id="powerShop">
-        <p>SPEND COINS ON A SKY STACK POWER-UP</p>
-        <div class="power-options">
-          <button data-power="perfect"><b>PERFECT ×5</b><span>First 5 blocks land perfectly. +5 points each.</span><em>🪙 200</em></button>
-          <button data-power="double"><b>DOUBLE DROP</b><span>Each drop places 2 blocks. No perfect bonus.</span><em>🪙 100</em></button>
-          <button data-power="still"><b>STILL CRANE</b><span>Crane stays centered. No perfect bonus.</span><em>🪙 300</em></button>
-        </div>
-        <button class="no-thanks" id="noThanks">NO THANKS — PLAY</button>
-      </div>
       <canvas id="gameCanvas" width="800" height="500"></canvas>
       <div class="game-bottom"><p id="instructions"></p><button class="restart" id="restartBtn">RESTART ↻</button></div>
       <div class="power-bar" id="powerBar"></div>
+    </div>
+    <div class="power-shop" id="powerShop">
+      <div class="power-card">
+        <p class="shop-kicker">SPEND COINS ON SKY STACK POWER-UPS</p>
+        <p class="shop-coins">YOUR COINS: <b id="shopCoins">0</b> 🪙</p>
+        <div class="power-options">
+          <button data-power="perfect"><b>PERFECT ×5</b><span>First 5 blocks land perfectly. +5 points each.</span><em>🪙 200</em></button>
+          <button data-power="double"><b>DOUBLE DROP</b><span>Each drop places 2 blocks for 10s. No perfect bonus.</span><em>🪙 100</em></button>
+          <button data-power="still"><b>AIM ASSIST</b><span>Crane auto-targets the stack for 10s. No perfect bonus.</span><em>🪙 300</em></button>
+        </div>
+        <p class="shop-total" id="shopTotal">TOTAL: 🪙 0</p>
+        <button class="buy-btn" id="buyBtn">BUY 🪙</button>
+        <button class="no-thanks" id="noThanks">NO THANKS — PLAY</button>
+        <p class="shop-msg" id="shopMsg"></p>
+      </div>
     </div>
   </div>
   <script src="game.js"></script>
